@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фитнес с Катей Усмановой</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      padding: 40px 20px;
+    }
+
+    .hero__inner {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    .hero__content {
+      flex: 1;
+    }
+
+    .hero__title {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ff5ca0;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero__subtitle {
+      font-size: clamp(14px, 2vw, 18px);
+      color: #ff5ca0;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .hero__desc {
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6fb0, #ff9ec7);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 18px 48px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 107, 176, 0.4);
+    }
+
+    .hero__image {
+      flex: 0 0 auto;
+      max-width: 400px;
+    }
+
+    .hero__image img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    .hero__vpn {
+      font-size: 12px;
+      color: #999;
+      margin-top: 12px;
+    }
+
+    /* ===== PROGRAMS ===== */
+    .programs {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .programs__title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .program-card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      gap: 24px;
+    }
+
+    .program-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .program-card--featured {
+      border: 2px solid #ff5ca0;
+    }
+
+    .program-card__image {
+      width: 200px;
+      height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .program-card__body { flex: 1; }
+
+    .program-card__tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ff5ca0;
+      border: 1.5px solid #ff5ca0;
+      border-radius: 50px;
+      padding: 4px 14px;
+      margin-bottom: 10px;
+    }
+
+    .program-card__name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .program-card__desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-details {
+      display: inline-block;
+      background: #ff5ca0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 28px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-details:hover { background: #e8478e; }
+
+    /* ===== FAQ ===== */
+    .faq {
+      padding: 80px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .faq__title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .faq-item__question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      user-select: none;
+      gap: 16px;
+    }
+
+    .faq-item__question:hover { color: #ff5ca0; }
+
+    .faq-item__icon {
+      font-size: 24px;
+      font-weight: 300;
+      color: #999;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-item__icon {
+      transform: rotate(45deg);
+      color: #ff5ca0;
+    }
+
+    .faq-item__answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-item__answer {
+      max-height: 300px;
+      padding-bottom: 20px;
+    }
+
+    .faq-item__answer p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER CTA ===== */
+    .footer-cta {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff;
+    }
+
+    .footer-cta__title {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .footer-cta__title span { color: #ff5ca0; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .hero__inner {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero__image { max-width: 280px; }
+
+      .hero__desc {
+        max-width: 100%;
+      }
+
+      .program-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .program-card__image {
+        width: 100%;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title">Приведите тело в форму<br>с чемпионкой Катей Усмановой</h1>
+        <p class="hero__subtitle">без диет, голода и запретов<br>с пользой для здоровья</p>
+        <p class="hero__desc">Похудеть, подтянуть попу и живот, набрать форму в зале, восстановиться после родов — тренировки и питание под вашу цель</p>
+        <a href="#programs" class="btn-cta">Выбрать программу</a>
+        <p class="hero__vpn">Для корректной работы сайта отключите VPN</p>
+      </div>
+      <div class="hero__image">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=500&fit=crop" alt="Фитнес">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <h2 class="programs__title">Тренировки дома</h2>
+
+    <div class="program-card program-card--featured">
+      <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=200&h=200&fit=crop" alt="Метод Усмановой" class="program-card__image">
+      <div class="program-card__body">
+        <span class="program-card__tag">Флагман</span>
+        <h3 class="program-card__name">Метод Усмановой</h3>
+        <p class="program-card__desc">Освоите технику и втянетесь в регулярные тренировки — без травм и через силу. Первая программа, с которой начинают все ученицы Кати.</p>
+        <a href="#" class="btn-details">Подробнее</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&h=200&fit=crop" alt="Марафон Стройности" class="program-card__image">
+      <div class="program-card__body">
+        <span class="program-card__tag" style="color:#ff5ca0;border-color:#ff5ca0;">Марафон</span>
+        <h3 class="program-card__name">Стройности</h3>
+        <p class="program-card__desc">Первый видимый результат за 21 день — уходит первый жир, появляется тонус и лёгкость. Для тех, кто стартует с нуля.</p>
+        <a href="#" class="btn-details">Подробнее</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=200&h=200&fit=crop" alt="Упругая попа" class="program-card__image">
+      <div class="program-card__body">
+        <span class="program-card__tag">Марафон</span>
+        <h3 class="program-card__name">Упругая попа 1.0</h3>
+        <p class="program-card__desc">Первый объём и подтянутость ягодиц — с собственным весом. Для тех, кто впервые занимается целенаправленно.</p>
+        <a href="#" class="btn-details">Подробнее</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 class="faq__title">Отвечаем на вопросы</h2>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Подойдёт ли мне программа, если я никогда не тренировалась?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Да! У нас есть программы для любого уровня. «Метод Усмановой» создан специально для тех, кто только начинает. Все упражнения с подробной техникой, нагрузка нарастает постепенно.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Сколько времени в день нужно на тренировки?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>От 30 до 50 минут в день, 3-5 раз в неделю. Программа подстраивается под ваш график — можно заниматься утром, днём или вечером.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Можно ли тренироваться дома? Нужно ли оборудование?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Большинство программ рассчитаны на домашние тренировки. Для начала достаточно коврика. В некоторых программах используются гантели и резинки — но это по желанию.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>На какой срок открывается доступ к программе?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Доступ открывается на срок, указанный на странице программы. Обычно это от 90 дней до бессрочного доступа — зависит от выбранного тарифа.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Можно ли оплатить в рассрочку?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Да, для ряда программ доступна рассрочка без переплат. Подробности указаны на странице каждой программы.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Могу ли я оплатить картой иностранного банка?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Да, мы принимаем оплату картами иностранных банков. Также доступна оплата через PayPal и другие международные платёжные системы.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Я живу не в России. Смогу заниматься?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Конечно! Все тренировки доступны онлайн из любой точки мира. Вам нужен только интернет и устройство для просмотра видео.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Как я получу доступ после оплаты?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Сразу после оплаты вы получите письмо на email с инструкцией по доступу. Все тренировки доступны в личном кабинете на платформе GymTeam.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-item__question">
+        <span>Я оплатила, но не вижу доступ. Что делать?</span>
+        <span class="faq-item__icon">+</span>
+      </div>
+      <div class="faq-item__answer">
+        <p>Проверьте папку «Спам» — письмо могло попасть туда. Если не нашли — напишите в поддержку, мы поможем в течение нескольких минут.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta">
+    <h2 class="footer-cta__title">Готовы начать? <span>Выберите свою программу</span></h2>
+    <a href="#programs" class="btn-cta">Выбрать программу</a>
+  </section>
+
+  <script>
+    document.querySelectorAll('.faq-item__question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const wasActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!wasActive) item.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
