@@ -1,463 +1,345 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FitPro — Фитнес-платформа</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vortex — Аналитика нового поколения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06060a;--surface:#0c0c14;--card:#111119;--border:#1a1a28;--text:#eeeef2;--muted:#7a7a90;--accent:#7c3aed;--accent2:#a78bfa;--glow:rgba(124,58,237,.15)}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: #f5f5f5;
-      color: #1a1a1a;
-      -webkit-font-smoothing: antialiased;
-    }
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
 
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      position: relative;
-      overflow: hidden;
-      padding: 40px 20px;
-    }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(6,6,10,.8);border-bottom:1px solid var(--border)}
+nav .inner{max-width:1200px;margin:0 auto;padding:.8rem 2rem;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+nav .logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{font-size:.85rem;color:var(--muted);transition:color .3s}
+nav ul a:hover{color:var(--text)}
+.nav-btn{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:6px;font-size:.85rem;font-weight:600;border:none;cursor:pointer;transition:opacity .3s}
+.nav-btn:hover{opacity:.85}
 
-    .hero__inner {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      max-width: 1100px;
-      width: 100%;
-    }
+/* HERO */
+.hero{padding:10rem 0 6rem;text-align:center;position:relative}
+.hero::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,var(--glow) 0%,transparent 70%);transform:translate(-50%,-60%);pointer-events:none}
+.hero .badge{display:inline-block;background:var(--card);border:1px solid var(--border);padding:.4rem 1rem;border-radius:100px;font-size:.75rem;color:var(--accent2);margin-bottom:2rem;letter-spacing:.05em}
+.hero h1{font-size:4rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.5rem;max-width:800px;margin-left:auto;margin-right:auto}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:550px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;padding:.8rem 2rem;border-radius:8px;font-weight:600;font-size:.95rem;transition:all .3s;border:none;cursor:pointer}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--text);padding:.8rem 2rem;border-radius:8px;font-weight:500;font-size:.95rem;border:1px solid var(--border);transition:all .3s;cursor:pointer}
+.btn-secondary:hover{border-color:var(--accent)}
 
-    .hero__content {
-      flex: 1;
-    }
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:6rem}
+.metric{background:var(--surface);padding:2rem;text-align:center}
+.metric .num{font-size:2.5rem;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.metric .num span{color:var(--accent)}
+.metric .label{font-size:.8rem;color:var(--muted);margin-top:.3rem}
 
-    .hero__title {
-      font-size: clamp(28px, 5vw, 48px);
-      font-weight: 800;
-      line-height: 1.15;
-      color: #ff5ca0;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
+/* FEATURES */
+.section{padding:5rem 0}
+.section-tag{font-size:.7rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+.section h2{font-size:2.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
+.section .subtitle{color:var(--muted);font-size:1.05rem;max-width:500px;margin-bottom:3rem}
 
-    .hero__subtitle {
-      font-size: clamp(14px, 2vw, 18px);
-      color: #ff5ca0;
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feature{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:border-color .3s,transform .3s}
+.feature:hover{border-color:var(--accent);transform:translateY(-3px)}
+.feature .icon{width:48px;height:48px;border-radius:10px;background:var(--glow);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.3rem}
+.feature h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.feature p{font-size:.85rem;color:var(--muted);line-height:1.7}
 
-    .hero__desc {
-      font-size: clamp(14px, 1.5vw, 16px);
-      color: #444;
-      line-height: 1.6;
-      margin-bottom: 32px;
-      max-width: 500px;
-    }
+/* DASHBOARD MOCKUP */
+.dashboard-section{padding:5rem 0}
+.dashboard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-top:3rem;position:relative;overflow:hidden}
+.dashboard::after{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,var(--glow) 0%,transparent 70%);pointer-events:none}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.dash-header h3{font-size:1rem;font-weight:600}
+.dash-tabs{display:flex;gap:.5rem}
+.dash-tab{padding:.3rem .8rem;border-radius:6px;font-size:.75rem;color:var(--muted);background:var(--surface);cursor:pointer}
+.dash-tab.active{background:var(--accent);color:#fff}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.dash-card{background:var(--surface);border-radius:10px;padding:1.2rem}
+.dash-card .val{font-size:1.8rem;font-weight:800;margin-bottom:.2rem}
+.dash-card .change{font-size:.75rem;color:#10b981}
+.dash-card .lbl{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+.chart-placeholder{grid-column:span 4;height:200px;background:var(--surface);border-radius:10px;position:relative;overflow:hidden}
+.chart-bars{display:flex;align-items:end;gap:8px;height:100%;padding:1.5rem 2rem;justify-content:space-around}
+.chart-bar{width:28px;background:linear-gradient(to top,var(--accent),var(--accent2));border-radius:4px 4px 0 0;opacity:.7}
 
-    .btn-cta {
-      display: inline-block;
-      background: linear-gradient(135deg, #ff6fb0, #ff9ec7);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      padding: 18px 48px;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+/* PRICING */
+.pricing{padding:5rem 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2.5rem;transition:border-color .3s}
+.plan.featured{border-color:var(--accent);position:relative}
+.plan.featured::before{content:'Популярный';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;padding:.3rem 1rem;border-radius:100px}
+.plan .plan-name{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem}
+.plan .plan-price{font-size:2.8rem;font-weight:800;margin-bottom:.3rem}
+.plan .plan-price span{font-size:1rem;color:var(--muted);font-weight:400}
+.plan .plan-desc{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+.plan ul{list-style:none;margin-bottom:2rem}
+.plan ul li{font-size:.85rem;color:var(--muted);padding:.4rem 0;border-bottom:1px solid var(--border)}
+.plan ul li::before{content:'+ ';color:var(--accent)}
+.plan-btn{display:block;width:100%;text-align:center;padding:.7rem;border-radius:8px;font-weight:600;font-size:.85rem;border:1px solid var(--border);color:var(--text);background:transparent;cursor:pointer;transition:all .3s}
+.plan.featured .plan-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan-btn:hover{border-color:var(--accent)}
 
-    .btn-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255, 107, 176, 0.4);
-    }
+/* TESTIMONIALS */
+.testimonials{padding:5rem 0}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.test-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem}
+.test-card .stars{color:var(--accent);font-size:.9rem;margin-bottom:1rem;letter-spacing:2px}
+.test-card .quote{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.test-card .author{font-size:.85rem;font-weight:600}
+.test-card .role{font-size:.75rem;color:var(--muted)}
 
-    .hero__image {
-      flex: 0 0 auto;
-      max-width: 400px;
-    }
+/* CTA */
+.cta{padding:5rem 0;text-align:center}
+.cta-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4rem 2rem;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-100px;left:50%;width:400px;height:400px;background:radial-gradient(circle,var(--glow) 0%,transparent 70%);transform:translateX(-50%);pointer-events:none}
+.cta-box h2{font-size:2.5rem;font-weight:800;margin-bottom:1rem;position:relative}
+.cta-box p{color:var(--muted);margin-bottom:2rem;position:relative}
 
-    .hero__image img {
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-    }
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:3rem 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.footer-inner .copy{font-size:.8rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.8rem;color:var(--muted);transition:color .3s}
+.footer-links a:hover{color:var(--text)}
 
-    .hero__vpn {
-      font-size: 12px;
-      color: #999;
-      margin-top: 12px;
-    }
-
-    /* ===== PROGRAMS ===== */
-    .programs {
-      padding: 80px 20px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .programs__title {
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 40px;
-      font-style: italic;
-    }
-
-    .program-card {
-      display: flex;
-      align-items: center;
-      background: #fff;
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-      gap: 24px;
-    }
-
-    .program-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    }
-
-    .program-card--featured {
-      border: 2px solid #ff5ca0;
-    }
-
-    .program-card__image {
-      width: 200px;
-      height: 200px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .program-card__body { flex: 1; }
-
-    .program-card__tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #ff5ca0;
-      border: 1.5px solid #ff5ca0;
-      border-radius: 50px;
-      padding: 4px 14px;
-      margin-bottom: 10px;
-    }
-
-    .program-card__name {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .program-card__desc {
-      font-size: 14px;
-      color: #666;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .btn-details {
-      display: inline-block;
-      background: #ff5ca0;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 28px;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .btn-details:hover { background: #e8478e; }
-
-    /* ===== FAQ ===== */
-    .faq {
-      padding: 80px 20px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .faq__title {
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 40px;
-      font-style: italic;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid #e0e0e0;
-    }
-
-    .faq-item__question {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.4;
-      user-select: none;
-      gap: 16px;
-    }
-
-    .faq-item__question:hover { color: #ff5ca0; }
-
-    .faq-item__icon {
-      font-size: 24px;
-      font-weight: 300;
-      color: #999;
-      transition: transform 0.3s;
-      flex-shrink: 0;
-    }
-
-    .faq-item.active .faq-item__icon {
-      transform: rotate(45deg);
-      color: #ff5ca0;
-    }
-
-    .faq-item__answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-    }
-
-    .faq-item.active .faq-item__answer {
-      max-height: 300px;
-      padding-bottom: 20px;
-    }
-
-    .faq-item__answer p {
-      font-size: 14px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    /* ===== FOOTER CTA ===== */
-    .footer-cta {
-      text-align: center;
-      padding: 60px 20px;
-      background: #fff;
-    }
-
-    .footer-cta__title {
-      font-size: clamp(20px, 3vw, 28px);
-      font-weight: 700;
-      margin-bottom: 24px;
-    }
-
-    .footer-cta__title span { color: #ff5ca0; }
-
-    /* ===== MOBILE ===== */
-    @media (max-width: 768px) {
-      .hero__inner {
-        flex-direction: column-reverse;
-        text-align: center;
-      }
-
-      .hero__image { max-width: 280px; }
-
-      .hero__desc {
-        max-width: 100%;
-      }
-
-      .program-card {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .program-card__image {
-        width: 100%;
-        height: 220px;
-      }
-    }
-  </style>
+@media(max-width:768px){
+.hero h1{font-size:2.2rem}
+.features-grid,.pricing-grid,.test-grid,.dash-grid{grid-template-columns:1fr}
+.metrics{grid-template-columns:repeat(2,1fr)}
+nav ul{display:none}
+.chart-placeholder{grid-column:span 1}
+}
+</style>
 </head>
 <body>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero__inner">
-      <div class="hero__content">
-        <h1 class="hero__title">Приведите тело в форму<br>с персональным тренером</h1>
-        <p class="hero__subtitle">без диет, голода и запретов<br>с пользой для здоровья</p>
-        <p class="hero__desc">Похудеть, подтянуть попу и живот, набрать форму в зале, восстановиться после родов — тренировки и питание под вашу цель</p>
-        <a href="#programs" class="btn-cta">Выбрать программу</a>
-        <p class="hero__vpn">Для корректной работы сайта отключите VPN</p>
-      </div>
-      <div class="hero__image">
-        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=500&fit=crop" alt="Фитнес">
-      </div>
-    </div>
-  </section>
+<nav>
+<div class="inner">
+<div class="logo">Vor<span>tex</span></div>
+<ul>
+<li><a href="#features">Возможности</a></li>
+<li><a href="#dashboard">Дашборд</a></li>
+<li><a href="#pricing">Тарифы</a></li>
+<li><a href="#reviews">Отзывы</a></li>
+</ul>
+<button class="nav-btn">Попробовать</button>
+</div>
+</nav>
 
-  <!-- PROGRAMS -->
-  <section class="programs" id="programs">
-    <h2 class="programs__title">Тренировки дома</h2>
+<section class="hero">
+<div class="container">
+<div class="badge">Новое поколение аналитики</div>
+<h1>Данные, которые <span>двигают бизнес</span> вперёд</h1>
+<p>Объединяем все метрики в одном дашборде. Прогнозируем тренды с помощью ИИ. Принимайте решения на основе данных, а не интуиции.</p>
+<div class="hero-btns">
+<button class="btn-primary">Начать бесплатно</button>
+<button class="btn-secondary">Смотреть демо</button>
+</div>
+</div>
+</section>
 
-    <div class="program-card program-card--featured">
-      <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=200&h=200&fit=crop" alt="FitPro Program" class="program-card__image">
-      <div class="program-card__body">
-        <span class="program-card__tag">Флагман</span>
-        <h3 class="program-card__name">Метод FitPro</h3>
-        <p class="program-card__desc">Освоите технику и втянетесь в регулярные тренировки — без травм и через силу. Первая программа, с которой начинают все ученицы Кати.</p>
-        <a href="#" class="btn-details">Подробнее</a>
-      </div>
-    </div>
+<div class="container">
+<div class="metrics">
+<div class="metric"><div class="num">2.4<span>K</span></div><div class="label">Активных компаний</div></div>
+<div class="metric"><div class="num">18<span>M</span></div><div class="label">Обработано событий</div></div>
+<div class="metric"><div class="num">99.9<span>%</span></div><div class="label">Время работы</div></div>
+<div class="metric"><div class="num">3.2<span>x</span></div><div class="label">Рост конверсии</div></div>
+</div>
+</div>
 
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&h=200&fit=crop" alt="Марафон Стройности" class="program-card__image">
-      <div class="program-card__body">
-        <span class="program-card__tag" style="color:#ff5ca0;border-color:#ff5ca0;">Марафон</span>
-        <h3 class="program-card__name">Стройности</h3>
-        <p class="program-card__desc">Первый видимый результат за 21 день — уходит первый жир, появляется тонус и лёгкость. Для тех, кто стартует с нуля.</p>
-        <a href="#" class="btn-details">Подробнее</a>
-      </div>
-    </div>
+<section class="section" id="features">
+<div class="container">
+<div class="section-tag">Возможности</div>
+<h2>Всё для роста</h2>
+<p class="subtitle">Инструменты, которые превращают сырые данные в чёткие действия.</p>
+<div class="features-grid">
+<div class="feature">
+<div class="icon">&#9889;</div>
+<h3>Аналитика в реальном времени</h3>
+<p>Данные обновляются каждую секунду. Видите картину целиком без задержек и обновлений страницы.</p>
+</div>
+<div class="feature">
+<div class="icon">&#9881;</div>
+<h3>ИИ-прогнозирование</h3>
+<p>Нейросеть анализирует паттерны и предсказывает тренды на 30 дней вперёд с точностью 94%.</p>
+</div>
+<div class="feature">
+<div class="icon">&#128202;</div>
+<h3>Кастомные дашборды</h3>
+<p>Drag-and-drop конструктор. Соберите панель под свои KPI за 5 минут без программирования.</p>
+</div>
+<div class="feature">
+<div class="icon">&#128274;</div>
+<h3>Безопасность данных</h3>
+<p>Шифрование AES-256. SOC 2 сертификация. Ваши данные принадлежат только вам.</p>
+</div>
+<div class="feature">
+<div class="icon">&#128268;</div>
+<h3>300+ интеграций</h3>
+<p>Google Analytics, Яндекс.Метрика, AmoCRM, Bitrix24, Telegram, Slack и ещё 294 сервиса.</p>
+</div>
+<div class="feature">
+<div class="icon">&#128640;</div>
+<h3>Автоматические отчёты</h3>
+<p>Настройте расписание — получайте PDF-отчёты в Telegram, на почту или в Slack каждое утро.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=200&h=200&fit=crop" alt="Упругая попа" class="program-card__image">
-      <div class="program-card__body">
-        <span class="program-card__tag">Марафон</span>
-        <h3 class="program-card__name">Упругая попа 1.0</h3>
-        <p class="program-card__desc">Первый объём и подтянутость ягодиц — с собственным весом. Для тех, кто впервые занимается целенаправленно.</p>
-        <a href="#" class="btn-details">Подробнее</a>
-      </div>
-    </div>
-  </section>
+<section class="dashboard-section" id="dashboard">
+<div class="container">
+<div class="section-tag">Интерфейс</div>
+<h2>Мощь в простоте</h2>
+<p class="subtitle">Один экран — все данные. Без перегрузки, без лишних кликов.</p>
+<div class="dashboard">
+<div class="dash-header">
+<h3>Обзор за июнь 2026</h3>
+<div class="dash-tabs">
+<div class="dash-tab active">Неделя</div>
+<div class="dash-tab">Месяц</div>
+<div class="dash-tab">Квартал</div>
+</div>
+</div>
+<div class="dash-grid">
+<div class="dash-card"><div class="val">847K</div><div class="change">+12.4%</div><div class="lbl">Визиты</div></div>
+<div class="dash-card"><div class="val">3.8%</div><div class="change">+0.6%</div><div class="lbl">Конверсия</div></div>
+<div class="dash-card"><div class="val">2.1M</div><div class="change">+18.2%</div><div class="lbl">Выручка</div></div>
+<div class="dash-card"><div class="val">94</div><div class="change">+3</div><div class="lbl">NPS</div></div>
+<div class="chart-placeholder">
+<div class="chart-bars">
+<div class="chart-bar" style="height:40%"></div>
+<div class="chart-bar" style="height:55%"></div>
+<div class="chart-bar" style="height:45%"></div>
+<div class="chart-bar" style="height:70%"></div>
+<div class="chart-bar" style="height:60%"></div>
+<div class="chart-bar" style="height:85%"></div>
+<div class="chart-bar" style="height:75%"></div>
+<div class="chart-bar" style="height:90%"></div>
+<div class="chart-bar" style="height:65%"></div>
+<div class="chart-bar" style="height:80%"></div>
+<div class="chart-bar" style="height:95%"></div>
+<div class="chart-bar" style="height:88%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- FAQ -->
-  <section class="faq">
-    <h2 class="faq__title">Отвечаем на вопросы</h2>
+<section class="pricing" id="pricing">
+<div class="container">
+<div class="section-tag">Тарифы</div>
+<h2>Простое ценообразование</h2>
+<p class="subtitle">Без скрытых платежей. Отмена в один клик.</p>
+<div class="pricing-grid">
+<div class="plan">
+<div class="plan-name">Старт</div>
+<div class="plan-price">0 <span>/ мес</span></div>
+<div class="plan-desc">Для тех, кто только начинает</div>
+<ul>
+<li>1 дашборд</li>
+<li>5 интеграций</li>
+<li>7 дней истории</li>
+<li>Email-поддержка</li>
+</ul>
+<button class="plan-btn">Начать</button>
+</div>
+<div class="plan featured">
+<div class="plan-name">Бизнес</div>
+<div class="plan-price">2 990 <span>/ мес</span></div>
+<div class="plan-desc">Для растущих команд</div>
+<ul>
+<li>Безлимитные дашборды</li>
+<li>50 интеграций</li>
+<li>ИИ-прогнозы</li>
+<li>Автоотчёты в Telegram</li>
+<li>Приоритетная поддержка</li>
+</ul>
+<button class="plan-btn">Попробовать</button>
+</div>
+<div class="plan">
+<div class="plan-name">Enterprise</div>
+<div class="plan-price">По запросу</div>
+<div class="plan-desc">Для крупных компаний</div>
+<ul>
+<li>Всё из Бизнес</li>
+<li>300+ интеграций</li>
+<li>SLA 99.99%</li>
+<li>Выделенный менеджер</li>
+<li>On-premise установка</li>
+</ul>
+<button class="plan-btn">Связаться</button>
+</div>
+</div>
+</div>
+</section>
 
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Подойдёт ли мне программа, если я никогда не тренировалась?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Да! У нас есть программы для любого уровня. «Метод FitPro» создан специально для тех, кто только начинает. Все упражнения с подробной техникой, нагрузка нарастает постепенно.</p>
-      </div>
-    </div>
+<section class="testimonials" id="reviews">
+<div class="container">
+<div class="section-tag">Отзывы</div>
+<h2>Нам доверяют</h2>
+<p class="subtitle">Компании, которые уже растут с Vortex.</p>
+<div class="test-grid">
+<div class="test-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<div class="quote">Заменили 4 инструмента одним Vortex. Экономим 6 часов в неделю только на отчётности.</div>
+<div class="author">Алексей Соколов</div>
+<div class="role">CEO, MediaPulse</div>
+</div>
+<div class="test-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<div class="quote">ИИ-прогнозы попадают в точку. Мы увидели падение конверсии за 3 дня до того, как оно произошло.</div>
+<div class="author">Мария Ветрова</div>
+<div class="role">CMO, ShopFlow</div>
+</div>
+<div class="test-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<div class="quote">Лучший дашборд из всех, что я видел. Настроил за 10 минут, команда перешла за день.</div>
+<div class="author">Дмитрий Кравцов</div>
+<div class="role">Head of Product, DataBridge</div>
+</div>
+</div>
+</div>
+</section>
 
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Сколько времени в день нужно на тренировки?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>От 30 до 50 минут в день, 3-5 раз в неделю. Программа подстраивается под ваш график — можно заниматься утром, днём или вечером.</p>
-      </div>
-    </div>
+<section class="cta">
+<div class="container">
+<div class="cta-box">
+<h2>Готовы начать?</h2>
+<p>14 дней бесплатно. Без привязки карты. Настройка за 5 минут.</p>
+<button class="btn-primary">Создать аккаунт</button>
+</div>
+</div>
+</section>
 
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Можно ли тренироваться дома? Нужно ли оборудование?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Большинство программ рассчитаны на домашние тренировки. Для начала достаточно коврика. В некоторых программах используются гантели и резинки — но это по желанию.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>На какой срок открывается доступ к программе?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Доступ открывается на срок, указанный на странице программы. Обычно это от 90 дней до бессрочного доступа — зависит от выбранного тарифа.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Можно ли оплатить в рассрочку?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Да, для ряда программ доступна рассрочка без переплат. Подробности указаны на странице каждой программы.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Могу ли я оплатить картой иностранного банка?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Да, мы принимаем оплату картами иностранных банков. Также доступна оплата через PayPal и другие международные платёжные системы.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Я живу не в России. Смогу заниматься?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Конечно! Все тренировки доступны онлайн из любой точки мира. Вам нужен только интернет и устройство для просмотра видео.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Как я получу доступ после оплаты?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Сразу после оплаты вы получите письмо на email с инструкцией по доступу. Все тренировки доступны в личном кабинете на платформе GymTeam.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-item__question">
-        <span>Я оплатила, но не вижу доступ. Что делать?</span>
-        <span class="faq-item__icon">+</span>
-      </div>
-      <div class="faq-item__answer">
-        <p>Проверьте папку «Спам» — письмо могло попасть туда. Если не нашли — напишите в поддержку, мы поможем в течение нескольких минут.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER CTA -->
-  <section class="footer-cta">
-    <h2 class="footer-cta__title">Готовы начать? <span>Выберите свою программу</span></h2>
-    <a href="#programs" class="btn-cta">Выбрать программу</a>
-  </section>
-
-  <script>
-    document.querySelectorAll('.faq-item__question').forEach(q => {
-      q.addEventListener('click', () => {
-        const item = q.parentElement;
-        const wasActive = item.classList.contains('active');
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-        if (!wasActive) item.classList.add('active');
-      });
-    });
-  </script>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="copy">Vortex Analytics &copy; 2026</div>
+<div class="footer-links">
+<a href="#">Документация</a>
+<a href="#">Блог</a>
+<a href="#">Политика</a>
+</div>
+</div>
+</div>
+</footer>
 
 </body>
 </html>
