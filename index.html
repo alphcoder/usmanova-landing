@@ -5,131 +5,172 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vortex — Аналитика нового поколения</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06060a;--surface:#0c0c14;--card:#111119;--border:#1a1a28;--text:#eeeef2;--muted:#7a7a90;--accent:#7c3aed;--accent2:#a78bfa;--glow:rgba(124,58,237,.15)}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+:root{
+--bg:#050505;
+--surface:#0a0a0f;
+--card:#0d0d14;
+--card-inner:#101018;
+--border:rgba(255,255,255,.06);
+--border-hover:rgba(255,255,255,.12);
+--text:#f0f0f5;
+--dim:#5a5a72;
+--accent:#7c3aed;
+--accent2:#c4b5fd;
+--glow:rgba(124,58,237,.08);
+--ease:cubic-bezier(0.32,0.72,0,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
 
-.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.orb-1{width:500px;height:500px;background:rgba(124,58,237,.07);top:-10%;left:30%}
+.orb-2{width:350px;height:350px;background:rgba(16,185,129,.04);bottom:20%;right:5%}
+
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
+
+.fade{opacity:0;transform:translateY(40px);filter:blur(6px);transition:all 900ms var(--ease)}
+.fade.visible{opacity:1;transform:translateY(0);filter:blur(0)}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(6,6,10,.8);border-bottom:1px solid var(--border)}
-nav .inner{max-width:1200px;margin:0 auto;padding:.8rem 2rem;display:flex;align-items:center;justify-content:space-between}
-nav .logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+nav{position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);z-index:100;background:rgba(13,13,20,.7);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--border);border-radius:100px;padding:.5rem .5rem .5rem 1.5rem;display:flex;align-items:center;gap:1.5rem}
+nav .logo{font-weight:800;font-size:.9rem;letter-spacing:-.02em;white-space:nowrap}
 nav .logo span{color:var(--accent)}
-nav ul{list-style:none;display:flex;gap:2rem}
-nav ul a{font-size:.85rem;color:var(--muted);transition:color .3s}
-nav ul a:hover{color:var(--text)}
-.nav-btn{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:6px;font-size:.85rem;font-weight:600;border:none;cursor:pointer;transition:opacity .3s}
-.nav-btn:hover{opacity:.85}
+nav ul{list-style:none;display:flex;gap:.2rem}
+nav ul a{font-size:.72rem;color:var(--dim);padding:.4rem .7rem;border-radius:100px;transition:all 500ms var(--ease);font-weight:500}
+nav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:.5rem 1rem;border-radius:100px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 500ms var(--ease);display:flex;align-items:center;gap:.4rem}
+.nav-cta:hover{opacity:.85;transform:scale(0.98)}
+.nav-cta .arr{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;transition:all 500ms var(--ease)}
+.nav-cta:hover .arr{transform:translateX(2px) translateY(-1px)}
+.nav-cta .arr svg{width:10px;height:10px}
 
 /* HERO */
-.hero{padding:10rem 0 6rem;text-align:center;position:relative}
-.hero::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,var(--glow) 0%,transparent 70%);transform:translate(-50%,-60%);pointer-events:none}
-.hero .badge{display:inline-block;background:var(--card);border:1px solid var(--border);padding:.4rem 1rem;border-radius:100px;font-size:.75rem;color:var(--accent2);margin-bottom:2rem;letter-spacing:.05em}
-.hero h1{font-size:4rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.5rem;max-width:800px;margin-left:auto;margin-right:auto}
-.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.15rem;color:var(--muted);max-width:550px;margin:0 auto 2.5rem;line-height:1.8}
-.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:var(--accent);color:#fff;padding:.8rem 2rem;border-radius:8px;font-weight:600;font-size:.95rem;transition:all .3s;border:none;cursor:pointer}
-.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
-.btn-secondary{background:transparent;color:var(--text);padding:.8rem 2rem;border-radius:8px;font-weight:500;font-size:.95rem;border:1px solid var(--border);transition:all .3s;cursor:pointer}
-.btn-secondary:hover{border-color:var(--accent)}
+.hero{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 0 4rem;position:relative}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.35rem 1rem;font-size:.6rem;font-weight:500;color:var(--accent2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:2.5rem}
+.hero .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:300;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.5rem;max-width:800px}
+.hero h1 strong{font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--dim);max-width:500px;margin:0 auto 2.5rem;line-height:1.9}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+.btn-p{background:var(--accent);color:#fff;padding:.7rem 1.8rem;border-radius:100px;font-weight:600;font-size:.85rem;border:none;cursor:pointer;font-family:inherit;transition:all 500ms var(--ease);display:flex;align-items:center;gap:.6rem}
+.btn-p:hover{opacity:.85;transform:scale(0.98)}
+.btn-p .ic{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;transition:all 500ms var(--ease)}
+.btn-p:hover .ic{transform:translateX(2px)}
+.btn-p .ic svg{width:11px;height:11px}
+.btn-s{background:transparent;color:var(--text);padding:.7rem 1.8rem;border-radius:100px;font-weight:500;font-size:.85rem;border:1px solid var(--border);cursor:pointer;font-family:inherit;transition:all 500ms var(--ease)}
+.btn-s:hover{border-color:var(--accent)}
 
 /* METRICS */
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:6rem}
-.metric{background:var(--surface);padding:2rem;text-align:center}
-.metric .num{font-size:2.5rem;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:1.25rem;overflow:hidden;margin:4rem 0 0}
+.metric{background:var(--surface);padding:2.5rem 1.5rem;text-align:center;transition:background 500ms var(--ease)}
+.metric:hover{background:var(--card)}
+.metric .num{font-size:2.5rem;font-weight:800;letter-spacing:-.02em}
 .metric .num span{color:var(--accent)}
-.metric .label{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.metric .lbl{font-size:.7rem;color:var(--dim);margin-top:.3rem;letter-spacing:.05em}
 
 /* FEATURES */
-.section{padding:5rem 0}
-.section-tag{font-size:.7rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
-.section h2{font-size:2.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
-.section .subtitle{color:var(--muted);font-size:1.05rem;max-width:500px;margin-bottom:3rem}
+.section{padding:6rem 0}
+.stag{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--accent2);letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin-bottom:1rem;display:block}
+.section h2{font-size:2.2rem;font-weight:700;letter-spacing:-.03em;margin-bottom:.8rem}
+.section .sub{color:var(--dim);font-size:.95rem;max-width:450px;margin-bottom:3.5rem}
 
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.feature{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:border-color .3s,transform .3s}
-.feature:hover{border-color:var(--accent);transform:translateY(-3px)}
-.feature .icon{width:48px;height:48px;border-radius:10px;background:var(--glow);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.3rem}
-.feature h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
-.feature p{font-size:.85rem;color:var(--muted);line-height:1.7}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.feat{border-radius:1.5rem;padding:.375rem;background:var(--card);border:1px solid var(--border);transition:all 700ms var(--ease)}
+.feat:hover{border-color:var(--border-hover);transform:translateY(-3px)}
+.feat-inner{background:var(--card-inner);border-radius:calc(1.5rem - .375rem);padding:2rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.04)}
+.feat .icon{width:48px;height:48px;border-radius:12px;background:var(--glow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.feat .icon svg{width:22px;height:22px;stroke:var(--accent2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.feat p{font-size:.8rem;color:var(--dim);line-height:1.8}
 
-/* DASHBOARD MOCKUP */
-.dashboard-section{padding:5rem 0}
-.dashboard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-top:3rem;position:relative;overflow:hidden}
-.dashboard::after{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,var(--glow) 0%,transparent 70%);pointer-events:none}
-.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
-.dash-header h3{font-size:1rem;font-weight:600}
-.dash-tabs{display:flex;gap:.5rem}
-.dash-tab{padding:.3rem .8rem;border-radius:6px;font-size:.75rem;color:var(--muted);background:var(--surface);cursor:pointer}
-.dash-tab.active{background:var(--accent);color:#fff}
-.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.dash-card{background:var(--surface);border-radius:10px;padding:1.2rem}
-.dash-card .val{font-size:1.8rem;font-weight:800;margin-bottom:.2rem}
-.dash-card .change{font-size:.75rem;color:#10b981}
-.dash-card .lbl{font-size:.75rem;color:var(--muted);margin-top:.3rem}
-.chart-placeholder{grid-column:span 4;height:200px;background:var(--surface);border-radius:10px;position:relative;overflow:hidden}
-.chart-bars{display:flex;align-items:end;gap:8px;height:100%;padding:1.5rem 2rem;justify-content:space-around}
-.chart-bar{width:28px;background:linear-gradient(to top,var(--accent),var(--accent2));border-radius:4px 4px 0 0;opacity:.7}
+/* DASHBOARD */
+.dash-wrap{margin-top:3rem;border-radius:1.5rem;padding:.375rem;background:var(--card);border:1px solid var(--border)}
+.dash{background:var(--card-inner);border-radius:calc(1.5rem - .375rem);padding:2rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.04);position:relative;overflow:hidden}
+.dash::after{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(124,58,237,.06),transparent);pointer-events:none}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.dash-top h3{font-size:.9rem;font-weight:600}
+.dash-tabs{display:flex;gap:.3rem}
+.dtab{padding:.3rem .7rem;border-radius:100px;font-size:.65rem;color:var(--dim);background:var(--surface);border:1px solid var(--border);cursor:pointer;font-family:inherit;transition:all 400ms var(--ease)}
+.dtab.ac{background:var(--accent);border-color:var(--accent);color:#fff}
+.dash-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.dc{background:var(--surface);border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+.dc .v{font-size:1.8rem;font-weight:800;margin-bottom:.15rem}
+.dc .ch{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#10b981}
+.dc .dl{font-size:.7rem;color:var(--dim);margin-top:.3rem}
+.chart{background:var(--surface);border-radius:12px;padding:1.5rem 2rem;border:1px solid var(--border);height:180px;display:flex;align-items:end;gap:10px;justify-content:space-around}
+.bar{width:24px;background:linear-gradient(to top,var(--accent),var(--accent2));border-radius:4px 4px 0 0;opacity:.6;transition:opacity 500ms var(--ease)}
+.bar:hover{opacity:1}
 
 /* PRICING */
-.pricing{padding:5rem 0}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
-.plan{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2.5rem;transition:border-color .3s}
-.plan.featured{border-color:var(--accent);position:relative}
-.plan.featured::before{content:'Популярный';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;padding:.3rem 1rem;border-radius:100px}
-.plan .plan-name{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem}
-.plan .plan-price{font-size:2.8rem;font-weight:800;margin-bottom:.3rem}
-.plan .plan-price span{font-size:1rem;color:var(--muted);font-weight:400}
-.plan .plan-desc{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
+.plan{border-radius:1.5rem;padding:.375rem;background:var(--card);border:1px solid var(--border);transition:all 700ms var(--ease)}
+.plan:hover{border-color:var(--border-hover)}
+.plan.ft{border-color:rgba(124,58,237,.3);position:relative}
+.plan.ft::before{content:'Популярный';position:absolute;top:-.65rem;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:.6rem;font-weight:600;padding:.2rem .8rem;border-radius:100px;letter-spacing:.05em}
+.plan-inner{background:var(--card-inner);border-radius:calc(1.5rem - .375rem);padding:2.5rem 2rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.04)}
+.plan .pn{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--accent2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem}
+.plan .pp{font-size:2.8rem;font-weight:800;margin-bottom:.2rem}
+.plan .pp span{font-size:.85rem;color:var(--dim);font-weight:400}
+.plan .pd{font-size:.8rem;color:var(--dim);margin-bottom:1.5rem}
 .plan ul{list-style:none;margin-bottom:2rem}
-.plan ul li{font-size:.85rem;color:var(--muted);padding:.4rem 0;border-bottom:1px solid var(--border)}
-.plan ul li::before{content:'+ ';color:var(--accent)}
-.plan-btn{display:block;width:100%;text-align:center;padding:.7rem;border-radius:8px;font-weight:600;font-size:.85rem;border:1px solid var(--border);color:var(--text);background:transparent;cursor:pointer;transition:all .3s}
-.plan.featured .plan-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan ul li{font-size:.8rem;color:var(--dim);padding:.45rem 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
+.plan ul li svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2;flex-shrink:0}
+.plan-btn{display:block;width:100%;text-align:center;padding:.7rem;border-radius:100px;font-weight:600;font-size:.8rem;border:1px solid var(--border);color:var(--text);background:transparent;cursor:pointer;font-family:inherit;transition:all 500ms var(--ease)}
+.plan.ft .plan-btn{background:var(--accent);border-color:var(--accent);color:#fff}
 .plan-btn:hover{border-color:var(--accent)}
 
 /* TESTIMONIALS */
-.testimonials{padding:5rem 0}
-.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
-.test-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem}
-.test-card .stars{color:var(--accent);font-size:.9rem;margin-bottom:1rem;letter-spacing:2px}
-.test-card .quote{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
-.test-card .author{font-size:.85rem;font-weight:600}
-.test-card .role{font-size:.75rem;color:var(--muted)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
+.tc{border-radius:1.5rem;padding:.375rem;background:var(--card);border:1px solid var(--border);transition:all 700ms var(--ease)}
+.tc:hover{border-color:var(--border-hover);transform:translateY(-3px)}
+.tc-inner{background:var(--card-inner);border-radius:calc(1.5rem - .375rem);padding:2rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.04)}
+.tc .stars{display:flex;gap:2px;margin-bottom:1rem}
+.tc .stars svg{width:14px;height:14px;fill:var(--accent);stroke:none}
+.tc .qt{font-size:.85rem;color:var(--dim);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.tc .au{font-size:.82rem;font-weight:600}
+.tc .rl{font-size:.7rem;color:var(--dim)}
 
 /* CTA */
-.cta{padding:5rem 0;text-align:center}
-.cta-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4rem 2rem;position:relative;overflow:hidden}
-.cta-box::before{content:'';position:absolute;top:-100px;left:50%;width:400px;height:400px;background:radial-gradient(circle,var(--glow) 0%,transparent 70%);transform:translateX(-50%);pointer-events:none}
-.cta-box h2{font-size:2.5rem;font-weight:800;margin-bottom:1rem;position:relative}
-.cta-box p{color:var(--muted);margin-bottom:2rem;position:relative}
+.cta{padding:6rem 0;text-align:center}
+.cta-box{border-radius:1.5rem;padding:.375rem;background:var(--card);border:1px solid var(--border)}
+.cta-inner{background:var(--card-inner);border-radius:calc(1.5rem - .375rem);padding:5rem 2rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.04);position:relative;overflow:hidden}
+.cta-inner::before{content:'';position:absolute;top:-80px;left:50%;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.1),transparent);transform:translateX(-50%);pointer-events:none}
+.cta-inner h2{font-size:2.2rem;font-weight:700;margin-bottom:1rem;position:relative}
+.cta-inner p{color:var(--dim);margin-bottom:2.5rem;position:relative}
 
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:3rem 0}
-.footer-inner{display:flex;justify-content:space-between;align-items:center}
-.footer-inner .copy{font-size:.8rem;color:var(--muted)}
-.footer-links{display:flex;gap:1.5rem}
-.footer-links a{font-size:.8rem;color:var(--muted);transition:color .3s}
-.footer-links a:hover{color:var(--text)}
+footer{border-top:1px solid var(--border);padding:3.5rem 0}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.foot .cp{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--dim);letter-spacing:.1em}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{font-size:.75rem;color:var(--dim);transition:color 500ms var(--ease)}
+.foot-links a:hover{color:var(--text)}
 
 @media(max-width:768px){
-.hero h1{font-size:2.2rem}
-.features-grid,.pricing-grid,.test-grid,.dash-grid{grid-template-columns:1fr}
-.metrics{grid-template-columns:repeat(2,1fr)}
 nav ul{display:none}
-.chart-placeholder{grid-column:span 1}
+.hero h1{font-size:2rem}
+.feat-grid,.pr-grid,.tg,.dash-cards{grid-template-columns:1fr}
+.metrics{grid-template-columns:repeat(2,1fr)}
+.container{padding:0 1.2rem}
+.section{padding:4rem 0}
+.chart{height:120px}
 }
 </style>
 </head>
 <body>
+<div class="grain"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
 
 <nav>
-<div class="inner">
 <div class="logo">Vor<span>tex</span></div>
 <ul>
 <li><a href="#features">Возможности</a></li>
@@ -137,202 +178,194 @@ nav ul{display:none}
 <li><a href="#pricing">Тарифы</a></li>
 <li><a href="#reviews">Отзывы</a></li>
 </ul>
-<button class="nav-btn">Попробовать</button>
-</div>
+<button class="nav-cta">Попробовать <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></span></button>
 </nav>
 
 <section class="hero">
 <div class="container">
-<div class="badge">Новое поколение аналитики</div>
-<h1>Данные, которые <span>двигают бизнес</span> вперёд</h1>
-<p>Объединяем все метрики в одном дашборде. Прогнозируем тренды с помощью ИИ. Принимайте решения на основе данных, а не интуиции.</p>
-<div class="hero-btns">
-<button class="btn-primary">Начать бесплатно</button>
-<button class="btn-secondary">Смотреть демо</button>
+<div class="eyebrow fade"><span class="dot"></span> Новое поколение аналитики</div>
+<h1 class="fade">Данные, которые <em>двигают бизнес</em> <strong>вперёд</strong></h1>
+<p class="fade">Объединяем метрики в одном дашборде. Прогнозируем тренды с помощью ИИ. Решения на основе данных, а не интуиции.</p>
+<div class="hero-btns fade">
+<button class="btn-p">Начать бесплатно <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+<button class="btn-s">Смотреть демо</button>
+</div>
+<div class="metrics fade">
+<div class="metric"><div class="num">2.4<span>K</span></div><div class="lbl">Активных компаний</div></div>
+<div class="metric"><div class="num">18<span>M</span></div><div class="lbl">Обработано событий</div></div>
+<div class="metric"><div class="num">99.9<span>%</span></div><div class="lbl">Время работы</div></div>
+<div class="metric"><div class="num">3.2<span>x</span></div><div class="lbl">Рост конверсии</div></div>
 </div>
 </div>
 </section>
-
-<div class="container">
-<div class="metrics">
-<div class="metric"><div class="num">2.4<span>K</span></div><div class="label">Активных компаний</div></div>
-<div class="metric"><div class="num">18<span>M</span></div><div class="label">Обработано событий</div></div>
-<div class="metric"><div class="num">99.9<span>%</span></div><div class="label">Время работы</div></div>
-<div class="metric"><div class="num">3.2<span>x</span></div><div class="label">Рост конверсии</div></div>
-</div>
-</div>
 
 <section class="section" id="features">
 <div class="container">
-<div class="section-tag">Возможности</div>
-<h2>Всё для роста</h2>
-<p class="subtitle">Инструменты, которые превращают сырые данные в чёткие действия.</p>
-<div class="features-grid">
-<div class="feature">
-<div class="icon">&#9889;</div>
+<span class="stag fade">Возможности</span>
+<h2 class="fade">Всё для роста</h2>
+<p class="sub fade">Инструменты, которые превращают сырые данные в чёткие действия.</p>
+<div class="feat-grid">
+<div class="feat fade"><div class="feat-inner">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
 <h3>Аналитика в реальном времени</h3>
-<p>Данные обновляются каждую секунду. Видите картину целиком без задержек и обновлений страницы.</p>
-</div>
-<div class="feature">
-<div class="icon">&#9881;</div>
+<p>Данные обновляются каждую секунду. Полная картина без задержек и обновлений.</p>
+</div></div>
+<div class="feat fade"><div class="feat-inner">
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
 <h3>ИИ-прогнозирование</h3>
-<p>Нейросеть анализирует паттерны и предсказывает тренды на 30 дней вперёд с точностью 94%.</p>
-</div>
-<div class="feature">
-<div class="icon">&#128202;</div>
+<p>Нейросеть анализирует паттерны и предсказывает тренды на 30 дней вперёд.</p>
+</div></div>
+<div class="feat fade"><div class="feat-inner">
+<div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
 <h3>Кастомные дашборды</h3>
-<p>Drag-and-drop конструктор. Соберите панель под свои KPI за 5 минут без программирования.</p>
-</div>
-<div class="feature">
-<div class="icon">&#128274;</div>
+<p>Drag-and-drop конструктор. Панель под ваши KPI за 5 минут без кода.</p>
+</div></div>
+<div class="feat fade"><div class="feat-inner">
+<div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
 <h3>Безопасность данных</h3>
 <p>Шифрование AES-256. SOC 2 сертификация. Ваши данные принадлежат только вам.</p>
-</div>
-<div class="feature">
-<div class="icon">&#128268;</div>
+</div></div>
+<div class="feat fade"><div class="feat-inner">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
 <h3>300+ интеграций</h3>
-<p>Google Analytics, Яндекс.Метрика, AmoCRM, Bitrix24, Telegram, Slack и ещё 294 сервиса.</p>
-</div>
-<div class="feature">
-<div class="icon">&#128640;</div>
+<p>Google Analytics, Яндекс.Метрика, AmoCRM, Bitrix24, Telegram, Slack и другие.</p>
+</div></div>
+<div class="feat fade"><div class="feat-inner">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
 <h3>Автоматические отчёты</h3>
-<p>Настройте расписание — получайте PDF-отчёты в Telegram, на почту или в Slack каждое утро.</p>
-</div>
+<p>PDF-отчёты в Telegram, на почту или в Slack по расписанию каждое утро.</p>
+</div></div>
 </div>
 </div>
 </section>
 
-<section class="dashboard-section" id="dashboard">
+<section class="section" id="dashboard">
 <div class="container">
-<div class="section-tag">Интерфейс</div>
-<h2>Мощь в простоте</h2>
-<p class="subtitle">Один экран — все данные. Без перегрузки, без лишних кликов.</p>
-<div class="dashboard">
-<div class="dash-header">
+<span class="stag fade">Интерфейс</span>
+<h2 class="fade">Мощь в простоте</h2>
+<p class="sub fade">Один экран — все данные. Без перегрузки, без лишних кликов.</p>
+<div class="dash-wrap fade">
+<div class="dash">
+<div class="dash-top">
 <h3>Обзор за июнь 2026</h3>
-<div class="dash-tabs">
-<div class="dash-tab active">Неделя</div>
-<div class="dash-tab">Месяц</div>
-<div class="dash-tab">Квартал</div>
+<div class="dash-tabs"><button class="dtab ac">Неделя</button><button class="dtab">Месяц</button><button class="dtab">Квартал</button></div>
 </div>
+<div class="dash-cards">
+<div class="dc"><div class="v">847K</div><div class="ch">+12.4%</div><div class="dl">Визиты</div></div>
+<div class="dc"><div class="v">3.8%</div><div class="ch">+0.6%</div><div class="dl">Конверсия</div></div>
+<div class="dc"><div class="v">2.1M</div><div class="ch">+18.2%</div><div class="dl">Выручка</div></div>
+<div class="dc"><div class="v">94</div><div class="ch">+3</div><div class="dl">NPS</div></div>
 </div>
-<div class="dash-grid">
-<div class="dash-card"><div class="val">847K</div><div class="change">+12.4%</div><div class="lbl">Визиты</div></div>
-<div class="dash-card"><div class="val">3.8%</div><div class="change">+0.6%</div><div class="lbl">Конверсия</div></div>
-<div class="dash-card"><div class="val">2.1M</div><div class="change">+18.2%</div><div class="lbl">Выручка</div></div>
-<div class="dash-card"><div class="val">94</div><div class="change">+3</div><div class="lbl">NPS</div></div>
-<div class="chart-placeholder">
-<div class="chart-bars">
-<div class="chart-bar" style="height:40%"></div>
-<div class="chart-bar" style="height:55%"></div>
-<div class="chart-bar" style="height:45%"></div>
-<div class="chart-bar" style="height:70%"></div>
-<div class="chart-bar" style="height:60%"></div>
-<div class="chart-bar" style="height:85%"></div>
-<div class="chart-bar" style="height:75%"></div>
-<div class="chart-bar" style="height:90%"></div>
-<div class="chart-bar" style="height:65%"></div>
-<div class="chart-bar" style="height:80%"></div>
-<div class="chart-bar" style="height:95%"></div>
-<div class="chart-bar" style="height:88%"></div>
-</div>
+<div class="chart">
+<div class="bar" style="height:35%"></div>
+<div class="bar" style="height:50%"></div>
+<div class="bar" style="height:42%"></div>
+<div class="bar" style="height:68%"></div>
+<div class="bar" style="height:55%"></div>
+<div class="bar" style="height:82%"></div>
+<div class="bar" style="height:72%"></div>
+<div class="bar" style="height:88%"></div>
+<div class="bar" style="height:60%"></div>
+<div class="bar" style="height:78%"></div>
+<div class="bar" style="height:92%"></div>
+<div class="bar" style="height:85%"></div>
 </div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="pricing" id="pricing">
+<section class="section" id="pricing">
 <div class="container">
-<div class="section-tag">Тарифы</div>
-<h2>Простое ценообразование</h2>
-<p class="subtitle">Без скрытых платежей. Отмена в один клик.</p>
-<div class="pricing-grid">
-<div class="plan">
-<div class="plan-name">Старт</div>
-<div class="plan-price">0 <span>/ мес</span></div>
-<div class="plan-desc">Для тех, кто только начинает</div>
+<span class="stag fade">Тарифы</span>
+<h2 class="fade">Простое ценообразование</h2>
+<p class="sub fade">Без скрытых платежей. Отмена в один клик.</p>
+<div class="pr-grid">
+<div class="plan fade"><div class="plan-inner">
+<div class="pn">Старт</div>
+<div class="pp">0 <span>/ мес</span></div>
+<div class="pd">Для тех, кто начинает</div>
 <ul>
-<li>1 дашборд</li>
-<li>5 интеграций</li>
-<li>7 дней истории</li>
-<li>Email-поддержка</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>1 дашборд</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>5 интеграций</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>7 дней истории</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Email-поддержка</li>
 </ul>
 <button class="plan-btn">Начать</button>
-</div>
-<div class="plan featured">
-<div class="plan-name">Бизнес</div>
-<div class="plan-price">2 990 <span>/ мес</span></div>
-<div class="plan-desc">Для растущих команд</div>
+</div></div>
+<div class="plan ft fade"><div class="plan-inner">
+<div class="pn">Бизнес</div>
+<div class="pp">2 990 <span>/ мес</span></div>
+<div class="pd">Для растущих команд</div>
 <ul>
-<li>Безлимитные дашборды</li>
-<li>50 интеграций</li>
-<li>ИИ-прогнозы</li>
-<li>Автоотчёты в Telegram</li>
-<li>Приоритетная поддержка</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Безлимитные дашборды</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>50 интеграций</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>ИИ-прогнозы</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Автоотчёты в Telegram</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Приоритетная поддержка</li>
 </ul>
 <button class="plan-btn">Попробовать</button>
-</div>
-<div class="plan">
-<div class="plan-name">Enterprise</div>
-<div class="plan-price">По запросу</div>
-<div class="plan-desc">Для крупных компаний</div>
+</div></div>
+<div class="plan fade"><div class="plan-inner">
+<div class="pn">Enterprise</div>
+<div class="pp">По запросу</div>
+<div class="pd">Для крупных компаний</div>
 <ul>
-<li>Всё из Бизнес</li>
-<li>300+ интеграций</li>
-<li>SLA 99.99%</li>
-<li>Выделенный менеджер</li>
-<li>On-premise установка</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Всё из Бизнес</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>300+ интеграций</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>SLA 99.99%</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Выделенный менеджер</li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>On-premise установка</li>
 </ul>
 <button class="plan-btn">Связаться</button>
-</div>
+</div></div>
 </div>
 </div>
 </section>
 
-<section class="testimonials" id="reviews">
+<section class="section" id="reviews">
 <div class="container">
-<div class="section-tag">Отзывы</div>
-<h2>Нам доверяют</h2>
-<p class="subtitle">Компании, которые уже растут с Vortex.</p>
-<div class="test-grid">
-<div class="test-card">
-<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<div class="quote">Заменили 4 инструмента одним Vortex. Экономим 6 часов в неделю только на отчётности.</div>
-<div class="author">Алексей Соколов</div>
-<div class="role">CEO, MediaPulse</div>
-</div>
-<div class="test-card">
-<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<div class="quote">ИИ-прогнозы попадают в точку. Мы увидели падение конверсии за 3 дня до того, как оно произошло.</div>
-<div class="author">Мария Ветрова</div>
-<div class="role">CMO, ShopFlow</div>
-</div>
-<div class="test-card">
-<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<div class="quote">Лучший дашборд из всех, что я видел. Настроил за 10 минут, команда перешла за день.</div>
-<div class="author">Дмитрий Кравцов</div>
-<div class="role">Head of Product, DataBridge</div>
-</div>
+<span class="stag fade">Отзывы</span>
+<h2 class="fade">Нам доверяют</h2>
+<p class="sub fade">Компании, которые растут с Vortex.</p>
+<div class="tg">
+<div class="tc fade"><div class="tc-inner">
+<div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+<div class="qt">Заменили 4 инструмента одним Vortex. Экономим 6 часов в неделю только на отчётности.</div>
+<div class="au">Алексей Соколов</div>
+<div class="rl">CEO, MediaPulse</div>
+</div></div>
+<div class="tc fade"><div class="tc-inner">
+<div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+<div class="qt">ИИ-прогнозы попадают в точку. Увидели падение конверсии за 3 дня до того, как оно произошло.</div>
+<div class="au">Мария Ветрова</div>
+<div class="rl">CMO, ShopFlow</div>
+</div></div>
+<div class="tc fade"><div class="tc-inner">
+<div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+<div class="qt">Лучший дашборд из всех, что видел. Настроил за 10 минут, команда перешла за день.</div>
+<div class="au">Дмитрий Кравцов</div>
+<div class="rl">Head of Product, DataBridge</div>
+</div></div>
 </div>
 </div>
 </section>
 
 <section class="cta">
 <div class="container">
-<div class="cta-box">
+<div class="cta-box fade"><div class="cta-inner">
 <h2>Готовы начать?</h2>
 <p>14 дней бесплатно. Без привязки карты. Настройка за 5 минут.</p>
-<button class="btn-primary">Создать аккаунт</button>
-</div>
+<button class="btn-p" style="margin:0 auto">Создать аккаунт <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+</div></div>
 </div>
 </section>
 
 <footer>
 <div class="container">
-<div class="footer-inner">
-<div class="copy">Vortex Analytics &copy; 2026</div>
-<div class="footer-links">
+<div class="foot">
+<div class="cp">Vortex Analytics &copy; 2026</div>
+<div class="foot-links">
 <a href="#">Документация</a>
 <a href="#">Блог</a>
 <a href="#">Политика</a>
@@ -341,5 +374,16 @@ nav ul{display:none}
 </div>
 </footer>
 
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
 </body>
 </html>
